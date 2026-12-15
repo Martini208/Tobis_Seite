@@ -7,6 +7,7 @@
   <style>
     :root {
       --bg-main: #1c1c1e;
+      --bg-nav: #242427;
       --bg-footer: #242427;
       --bg-card: #2c2c2e;
       --bg-card-hover: #363639;
@@ -43,14 +44,12 @@
       display: none !important;
     }
 
-    /* Größere Apple-Style Glass Navigation */
+    /* Solide Navigation ohne Glaseffekt */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(36, 36, 38, 0.82);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      background-color: var(--bg-nav);
       border-bottom: 1px solid var(--border-hairline);
     }
 
@@ -77,20 +76,15 @@
     }
 
     .logo:hover {
-      opacity: 0.8;
+      opacity: 0.85;
     }
 
-    .logo-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 32px;
-      height: 32px;
-      background: linear-gradient(180deg, #ffffff 0%, #d1d1d6 100%);
-      color: #1c1c1e;
+    .logo-img {
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      font-weight: 800;
-      font-size: 0.95rem;
+      object-fit: cover;
+      display: block;
     }
 
     .nav-links {
@@ -153,7 +147,7 @@
 
     .icon-btn:hover {
       opacity: 1;
-      background-color: rgba(255, 255, 255, 0.1);
+      background-color: var(--bg-card-hover);
     }
 
     .cart-badge {
@@ -173,11 +167,11 @@
       padding: 0 4px;
     }
 
-    /* Spotlight Search Bar */
+    /* Suchleiste ohne Glaseffekt */
     .search-bar {
       display: none;
       border-top: 1px solid var(--border-hairline);
-      background: rgba(36, 36, 38, 0.96);
+      background-color: var(--bg-nav);
       padding: 16px 28px;
       animation: fadeDown 0.25s var(--ease-apple);
     }
@@ -314,7 +308,7 @@
 
     .product-image-wrap {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #343437 0%, #262629 100%);
+      background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: 22px;
       overflow: hidden;
@@ -349,8 +343,8 @@
       width: 64px;
       height: 64px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: var(--bg-card-hover);
+      border: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -368,7 +362,7 @@
     .quick-view-pill {
       position: absolute;
       bottom: 16px;
-      background: rgba(255, 255, 255, 0.94);
+      background-color: var(--text-primary);
       color: #1c1c1e;
       font-size: 0.78rem;
       font-weight: 600;
@@ -428,7 +422,7 @@
 
     .detail-image {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #343437 0%, #262629 100%);
+      background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: 28px;
       display: flex;
@@ -503,7 +497,7 @@
     .size-btn.selected {
       border-color: var(--apple-blue);
       box-shadow: 0 0 0 1px var(--apple-blue);
-      background: rgba(41, 151, 255, 0.14);
+      background-color: var(--bg-card-hover);
     }
 
     .primary-btn {
@@ -530,12 +524,11 @@
       width: 100%;
     }
 
-    /* Warenkorb Drawer */
+    /* Warenkorb Drawer ohne Glaseffekt */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(6px);
+      background-color: rgba(0, 0, 0, 0.7);
       z-index: 90;
     }
 
@@ -546,8 +539,7 @@
       width: 400px;
       max-width: 100%;
       height: 100vh;
-      background: rgba(36, 36, 38, 0.96);
-      backdrop-filter: blur(24px);
+      background-color: var(--bg-nav);
       border-left: 1px solid var(--border-hairline);
       z-index: 100;
       display: flex;
@@ -718,11 +710,11 @@
 </head>
 <body>
 
-  <!-- Größere Apple-Style Navigation mit Home, Shop, Neuigkeiten -->
+  <!-- Navigation mit Logo.png und Home, Shop, Neuigkeiten -->
   <header class="navbar">
     <div class="nav-container">
       <a href="#home" class="logo" id="logoBtn" aria-label="Zur Startseite">
-        <span class="logo-mark">T</span>
+        <img src="bilder/Logo.png" alt="Toby Logo" class="logo-img" />
         <span class="logo-text">TOBY</span>
       </a>
 
@@ -750,7 +742,7 @@
       </div>
     </div>
 
-    <!-- Spotlight Suche -->
+    <!-- Suchleiste -->
     <div class="search-bar" id="searchBar">
       <div class="search-inner">
         <input type="text" id="searchInput" placeholder="Im Toby Store suchen..." />
@@ -813,7 +805,7 @@
       <div class="footer-grid">
         <div>
           <a href="#home" class="logo" id="footerLogoBtn">
-            <span class="logo-mark">T</span>
+            <img src="bilder/Logo.png" alt="Toby Logo" class="logo-img" />
             <span class="logo-text">TOBY</span>
           </a>
           <p class="footer-brand-desc">
@@ -1155,7 +1147,7 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (cart.length === 0) return;
-      alert("Apple-Style Checkout bereit! Sag Bescheid, wenn wir PayPal oder Stripe einbauen sollen.");
+      alert("Checkout bereit! Sag Bescheid, wenn wir PayPal oder Stripe einbauen sollen.");
     });
 
     renderProducts();
