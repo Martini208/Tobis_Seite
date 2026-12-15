@@ -6,14 +6,14 @@
   <title>Shop - Toby</title>
   <style>
     :root {
-      --bg-black: #000000;
-      --bg-card: #161617;
-      --bg-card-hover: #1d1d1f;
-      --bg-pill: #1d1d1f;
-      --border-hairline: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(255, 255, 255, 0.25);
+      --bg-main: #1c1c1e;
+      --bg-card: #2c2c2e;
+      --bg-card-hover: #363639;
+      --bg-pill: #2c2c2e;
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --border-hover: rgba(255, 255, 255, 0.28);
       --text-primary: #f5f5f7;
-      --text-secondary: #86868b;
+      --text-secondary: #a1a1a6;
       --apple-blue: #2997ff;
       --apple-blue-hover: #0077ed;
       --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -26,7 +26,7 @@
     }
 
     body {
-      background-color: var(--bg-black);
+      background-color: var(--bg-main);
       color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       line-height: 1.47059;
@@ -39,22 +39,22 @@
       display: none !important;
     }
 
-    /* Apple-Style Glass Navigation */
+    /* Größere Apple-Style Glass Navigation */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(22, 22, 23, 0.78);
+      background-color: rgba(36, 36, 38, 0.82);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
       border-bottom: 1px solid var(--border-hairline);
     }
 
     .nav-container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 0 24px;
-      height: 54px;
+      padding: 0 28px;
+      height: 74px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -63,12 +63,12 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-decoration: none;
       color: var(--text-primary);
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.08em;
-      font-size: 0.95rem;
+      font-size: 1.1rem;
       transition: opacity 0.25s var(--ease-apple);
     }
 
@@ -80,29 +80,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 26px;
-      height: 26px;
-      background: linear-gradient(180deg, #ffffff 0%, #c8c8cc 100%);
-      color: #000000;
-      border-radius: 7px;
-      font-weight: 700;
-      font-size: 0.85rem;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #d1d1d6 100%);
+      color: #1c1c1e;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 40px;
     }
 
     .nav-link {
       position: relative;
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       font-weight: 400;
       letter-spacing: -0.01em;
-      padding: 17px 0;
+      padding: 25px 0;
       transition: color 0.25s var(--ease-apple);
     }
 
@@ -121,47 +121,47 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 1.5px;
+      height: 2px;
       background-color: var(--text-primary);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .icon-btn {
       background: transparent;
       border: none;
       color: var(--text-primary);
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      opacity: 0.85;
+      opacity: 0.9;
       transition: opacity 0.2s, background-color 0.2s;
     }
 
     .icon-btn:hover {
       opacity: 1;
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: rgba(255, 255, 255, 0.1);
     }
 
     .cart-badge {
       position: absolute;
-      top: 4px;
-      right: 3px;
+      top: 5px;
+      right: 4px;
       background: var(--text-primary);
-      color: #000000;
-      font-size: 0.65rem;
+      color: #1c1c1e;
+      font-size: 0.68rem;
       font-weight: 700;
-      min-width: 15px;
-      height: 15px;
+      min-width: 16px;
+      height: 16px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -173,8 +173,8 @@
     .search-bar {
       display: none;
       border-top: 1px solid var(--border-hairline);
-      background: rgba(22, 22, 23, 0.95);
-      padding: 16px 24px;
+      background: rgba(36, 36, 38, 0.96);
+      padding: 16px 28px;
       animation: fadeDown 0.25s var(--ease-apple);
     }
 
@@ -213,7 +213,7 @@
       border: none;
       color: var(--apple-blue);
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     .text-btn:hover {
@@ -222,24 +222,24 @@
 
     /* Haupt-Container */
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 44px 24px 100px;
+      padding: 40px 28px 100px;
     }
 
-    /* Top-Leiste: Links Filter, Rechts Shop-Grafik */
+    /* Top-Leiste: Nur Filter links */
     .shop-top-bar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: flex-end;
       gap: 24px;
-      margin-bottom: 44px;
+      margin-bottom: 40px;
       flex-wrap: wrap;
     }
 
     .filter-group {
       display: flex;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -250,11 +250,11 @@
     }
 
     .filter-item label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 500;
       letter-spacing: 0.04em;
       color: var(--text-secondary);
-      padding-left: 4px;
+      padding-left: 6px;
     }
 
     .select-wrap {
@@ -269,11 +269,11 @@
       background-color: var(--bg-pill);
       color: var(--text-primary);
       border: 1px solid var(--border-hairline);
-      padding: 10px 38px 10px 16px;
+      padding: 11px 40px 11px 18px;
       border-radius: 980px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 500;
-      min-width: 185px;
+      min-width: 195px;
       cursor: pointer;
       outline: none;
       transition: border-color 0.25s var(--ease-apple), background-color 0.25s var(--ease-apple);
@@ -282,74 +282,22 @@
     .filter-item select:hover,
     .filter-item select:focus {
       border-color: var(--border-hover);
-      background-color: #242426;
+      background-color: var(--bg-card-hover);
     }
 
     .select-arrow {
       position: absolute;
-      right: 14px;
+      right: 16px;
       pointer-events: none;
       color: var(--text-secondary);
       font-size: 0.7rem;
-    }
-
-    /* Grafik-Card oben rechts im Apple-Look */
-    .shop-graphic-box {
-      width: 270px;
-      height: 116px;
-      background: radial-gradient(circle at 80% 20%, #2c2c30 0%, #161617 65%, #111112 100%);
-      border: 1px solid var(--border-hairline);
-      border-radius: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 16px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    }
-
-    .shop-graphic-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 20%;
-      right: 20%;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-    }
-
-    .graphic-tag {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .graphic-title {
-      font-weight: 700;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .graphic-sub {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
     }
 
     /* 3-Spalten Produkt-Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 36px 24px;
+      gap: 36px 26px;
     }
 
     .product-card {
@@ -360,7 +308,7 @@
 
     .product-image-wrap {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #232326 0%, #141416 100%);
+      background: radial-gradient(circle at 50% 35%, #343437 0%, #262629 100%);
       border: 1px solid var(--border-hairline);
       border-radius: 22px;
       overflow: hidden;
@@ -376,7 +324,7 @@
     .product-card:hover .product-image-wrap {
       transform: scale(1.018);
       border-color: var(--border-hover);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     }
 
     .product-artwork {
@@ -395,17 +343,17 @@
       width: 64px;
       height: 64px;
       border-radius: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #d2d2d7;
+      color: #e5e5ea;
     }
 
     .product-placeholder {
       color: var(--text-secondary);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -414,8 +362,8 @@
     .quick-view-pill {
       position: absolute;
       bottom: 16px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #000000;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1c1c1e;
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 14px;
@@ -448,12 +396,12 @@
       font-weight: 400;
     }
 
-    /* Produktdetailseite im Apple Store Style */
+    /* Produktdetailseite */
     .back-btn {
       background: none;
       border: none;
       color: var(--apple-blue);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       cursor: pointer;
       margin-bottom: 32px;
       display: inline-flex;
@@ -474,7 +422,7 @@
 
     .detail-image {
       aspect-ratio: 1 / 1;
-      background: radial-gradient(circle at 50% 35%, #232326 0%, #141416 100%);
+      background: radial-gradient(circle at 50% 35%, #343437 0%, #262629 100%);
       border: 1px solid var(--border-hairline);
       border-radius: 28px;
       display: flex;
@@ -549,7 +497,7 @@
     .size-btn.selected {
       border-color: var(--apple-blue);
       box-shadow: 0 0 0 1px var(--apple-blue);
-      background: rgba(41, 151, 255, 0.1);
+      background: rgba(41, 151, 255, 0.14);
     }
 
     .primary-btn {
@@ -580,7 +528,7 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(6px);
       z-index: 90;
     }
@@ -592,7 +540,7 @@
       width: 400px;
       max-width: 100%;
       height: 100vh;
-      background: rgba(22, 22, 23, 0.96);
+      background: rgba(36, 36, 38, 0.96);
       backdrop-filter: blur(24px);
       border-left: 1px solid var(--border-hairline);
       z-index: 100;
@@ -678,17 +626,14 @@
         grid-template-columns: 1fr;
       }
       .nav-links {
-        display: none;
-      }
-      .shop-graphic-box {
-        width: 100%;
+        gap: 20px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Apple-Style Navigation -->
+  <!-- Größere Apple-Style Navigation mit Home, Shop, Neuigkeiten -->
   <header class="navbar">
     <div class="nav-container">
       <a href="#home" class="logo" id="logoBtn" aria-label="Zur Startseite">
@@ -699,21 +644,19 @@
       <nav class="nav-links" id="navLinks">
         <a href="#home" class="nav-link" data-page="home">Home</a>
         <a href="#shop" class="nav-link active" data-page="shop">Shop</a>
-        <a href="#neu" class="nav-link" data-page="neu">Neuheiten</a>
-        <a href="#kollektion" class="nav-link" data-page="kollektion">Kollektion</a>
-        <a href="#info" class="nav-link" data-page="info">Info</a>
+        <a href="#neuigkeiten" class="nav-link" data-page="neuigkeiten">Neuigkeiten</a>
       </nav>
 
       <div class="nav-actions">
         <button class="icon-btn" id="searchToggle" aria-label="Shop durchsuchen" title="Suchen">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="7.5"></circle>
             <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
           </svg>
         </button>
 
         <button class="icon-btn cart-btn" id="cartToggle" aria-label="Einkaufswagen öffnen" title="Einkaufstasche">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M6 7h12l1 13H5L6 7z"></path>
             <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
           </svg>
@@ -734,7 +677,7 @@
   <!-- Shop Übersicht -->
   <main class="container" id="shopView">
     
-    <!-- Obere Leiste: Links Filter, Rechts Shop-Grafik -->
+    <!-- Obere Leiste: Nur Filter -->
     <section class="shop-top-bar">
       <div class="filter-group">
         <div class="filter-item">
@@ -764,13 +707,6 @@
             <span class="select-arrow">▼</span>
           </div>
         </div>
-      </div>
-
-      <!-- Rechts: Grafik für die Shopseite -->
-      <div class="shop-graphic-box">
-        <span class="graphic-tag">Drop 01</span>
-        <p class="graphic-title">Dark Edition</p>
-        <span class="graphic-sub">Limitierte Kollektion</span>
       </div>
     </section>
 
