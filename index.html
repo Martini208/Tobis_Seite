@@ -6,16 +6,17 @@
   <title>Shop - Toby</title>
   <style>
     :root {
-      --bg-main: #141517;
-      --bg-surface: #1c1e22;
-      --bg-elevated: #25282e;
-      --border-subtle: #2e323a;
-      --border-strong: #454b57;
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --accent: #e5e7eb;
-      --accent-hover: #ffffff;
-      --radius: 10px;
+      --bg-black: #000000;
+      --bg-card: #161617;
+      --bg-card-hover: #1d1d1f;
+      --bg-pill: #1d1d1f;
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --border-hover: rgba(255, 255, 255, 0.25);
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --apple-blue: #2997ff;
+      --apple-blue-hover: #0077ed;
+      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
     }
 
     * {
@@ -25,36 +26,38 @@
     }
 
     body {
-      background-color: var(--bg-main);
+      background-color: var(--bg-black);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.47059;
+      letter-spacing: -0.022em;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* Navbar */
+    /* Apple-Style Glass Navigation */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(20, 21, 23, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
+      background-color: rgba(22, 22, 23, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .nav-container {
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
-      height: 72px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
     }
 
     .logo {
@@ -63,47 +66,53 @@
       gap: 10px;
       text-decoration: none;
       color: var(--text-primary);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+      transition: opacity 0.25s var(--ease-apple);
+    }
+
+    .logo:hover {
+      opacity: 0.8;
     }
 
     .logo-mark {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 32px;
-      height: 32px;
-      background: var(--text-primary);
-      color: var(--bg-main);
-      border-radius: 6px;
-      font-weight: 800;
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(180deg, #ffffff 0%, #c8c8cc 100%);
+      color: #000000;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.85rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     .nav-link {
       position: relative;
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 0.95rem;
-      font-weight: 500;
-      padding: 24px 0;
-      transition: color 0.2s ease;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      padding: 17px 0;
+      transition: color 0.25s var(--ease-apple);
     }
 
     .nav-link:hover {
       color: var(--text-primary);
     }
 
-    /* Highlight wenn auf Seite */
     .nav-link.active {
       color: var(--text-primary);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .nav-link.active::after {
@@ -111,47 +120,48 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -1px;
-      height: 2px;
+      bottom: 0;
+      height: 1.5px;
       background-color: var(--text-primary);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
     }
 
     .icon-btn {
       background: transparent;
-      border: 1px solid transparent;
+      border: none;
       color: var(--text-primary);
-      width: 40px;
-      height: 40px;
-      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       position: relative;
-      transition: background 0.2s, border-color 0.2s;
+      opacity: 0.85;
+      transition: opacity 0.2s, background-color 0.2s;
     }
 
     .icon-btn:hover {
-      background: var(--bg-surface);
-      border-color: var(--border-subtle);
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     .cart-badge {
       position: absolute;
       top: 4px;
-      right: 4px;
+      right: 3px;
       background: var(--text-primary);
-      color: var(--bg-main);
-      font-size: 0.7rem;
+      color: #000000;
+      font-size: 0.65rem;
       font-weight: 700;
-      min-width: 17px;
-      height: 17px;
+      min-width: 15px;
+      height: 15px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -159,72 +169,77 @@
       padding: 0 4px;
     }
 
-    /* Suchleiste */
+    /* Spotlight Search Bar */
     .search-bar {
       display: none;
-      border-top: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      padding: 14px 24px;
+      border-top: 1px solid var(--border-hairline);
+      background: rgba(22, 22, 23, 0.95);
+      padding: 16px 24px;
+      animation: fadeDown 0.25s var(--ease-apple);
     }
 
     .search-bar.open {
       display: block;
     }
 
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .search-inner {
-      max-width: 1200px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
-      gap: 12px;
+      align-items: center;
+      gap: 14px;
     }
 
     .search-inner input {
       flex: 1;
-      background: var(--bg-main);
-      border: 1px solid var(--border-subtle);
+      background: transparent;
+      border: none;
       color: var(--text-primary);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       outline: none;
     }
 
-    .search-inner input:focus {
-      border-color: var(--border-strong);
+    .search-inner input::placeholder {
+      color: var(--text-secondary);
     }
 
     .text-btn {
       background: none;
       border: none;
-      color: var(--text-secondary);
+      color: var(--apple-blue);
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
 
     .text-btn:hover {
-      color: var(--text-primary);
+      text-decoration: underline;
     }
 
     /* Haupt-Container */
     .container {
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 24px 80px;
+      padding: 44px 24px 100px;
     }
 
-    /* Top-Bereich: Filter links, Grafik rechts */
+    /* Top-Leiste: Links Filter, Rechts Shop-Grafik */
     .shop-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
-      margin-bottom: 36px;
+      margin-bottom: 44px;
       flex-wrap: wrap;
     }
 
     .filter-group {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -235,195 +250,326 @@
     }
 
     .filter-item label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       color: var(--text-secondary);
+      padding-left: 4px;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
     }
 
     .filter-item select {
-      background-color: var(--bg-surface);
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--bg-pill);
       color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      padding: 10px 36px 10px 14px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      min-width: 180px;
+      border: 1px solid var(--border-hairline);
+      padding: 10px 38px 10px 16px;
+      border-radius: 980px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      min-width: 185px;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.25s var(--ease-apple), background-color 0.25s var(--ease-apple);
     }
 
     .filter-item select:hover,
     .filter-item select:focus {
-      border-color: var(--border-strong);
+      border-color: var(--border-hover);
+      background-color: #242426;
     }
 
-    /* Grafik-Box oben rechts */
+    .select-arrow {
+      position: absolute;
+      right: 14px;
+      pointer-events: none;
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+    }
+
+    /* Grafik-Card oben rechts im Apple-Look */
     .shop-graphic-box {
-      width: 240px;
-      height: 110px;
-      background: linear-gradient(135deg, #1f2228 0%, #2a2e37 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
+      width: 270px;
+      height: 116px;
+      background: radial-gradient(circle at 80% 20%, #2c2c30 0%, #161617 65%, #111112 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .shop-graphic-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
     }
 
     .graphic-tag {
-      display: inline-block;
       font-size: 0.68rem;
-      letter-spacing: 0.14em;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       color: var(--text-secondary);
-      border: 1px solid var(--border-strong);
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 6px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     .graphic-title {
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.08em;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .graphic-sub {
       font-size: 0.78rem;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     /* 3-Spalten Produkt-Grid */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 32px 24px;
+      gap: 36px 24px;
     }
 
     .product-card {
       cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-4px);
+      display: flex;
+      flex-direction: column;
     }
 
     .product-image-wrap {
       aspect-ratio: 1 / 1;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
+      background: radial-gradient(circle at 50% 35%, #232326 0%, #141416 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
       overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       position: relative;
-      transition: border-color 0.2s ease;
+      transition: transform 0.45s var(--ease-apple), border-color 0.35s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
     }
 
     .product-card:hover .product-image-wrap {
-      border-color: var(--border-strong);
+      transform: scale(1.018);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .product-artwork {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.45s var(--ease-apple);
+    }
+
+    .product-card:hover .product-artwork {
+      transform: translateY(-6px);
+    }
+
+    .artwork-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d2d2d7;
     }
 
     .product-placeholder {
       color: var(--text-secondary);
-      font-size: 0.85rem;
-      letter-spacing: 0.06em;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
+    .quick-view-pill {
+      position: absolute;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #000000;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 980px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+    }
+
+    .product-card:hover .quick-view-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-info {
+      padding: 0 4px;
+    }
+
     .product-title {
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 4px;
+      letter-spacing: -0.015em;
+      margin-bottom: 3px;
     }
 
     .product-price {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--text-secondary);
+      font-weight: 400;
     }
 
-    /* Produktdetailseite */
+    /* Produktdetailseite im Apple Store Style */
     .back-btn {
       background: none;
       border: none;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
+      color: var(--apple-blue);
+      font-size: 0.92rem;
       cursor: pointer;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
     .back-btn:hover {
-      color: var(--text-primary);
+      text-decoration: underline;
     }
 
     .detail-layout {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
     }
 
     .detail-image {
       aspect-ratio: 1 / 1;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
+      background: radial-gradient(circle at 50% 35%, #232326 0%, #141416 100%);
+      border: 1px solid var(--border-hairline);
+      border-radius: 28px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      gap: 14px;
       color: var(--text-secondary);
     }
 
     .detail-meta {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      color: var(--apple-blue);
       margin-bottom: 8px;
     }
 
     .detail-title {
-      font-size: 2rem;
+      font-size: 2.35rem;
       font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
       margin-bottom: 12px;
     }
 
     .detail-price {
       font-size: 1.35rem;
+      font-weight: 500;
       color: var(--text-primary);
       margin-bottom: 24px;
     }
 
     .detail-desc {
       color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .size-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .size-selector {
+      display: flex;
+      gap: 10px;
       margin-bottom: 32px;
-      line-height: 1.7;
+    }
+
+    .size-btn {
+      background: var(--bg-pill);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .size-btn:hover {
+      border-color: var(--border-hover);
+    }
+
+    .size-btn.selected {
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 1px var(--apple-blue);
+      background: rgba(41, 151, 255, 0.1);
     }
 
     .primary-btn {
-      background-color: var(--text-primary);
-      color: var(--bg-main);
+      background-color: var(--apple-blue);
+      color: #ffffff;
       border: none;
-      padding: 14px 28px;
-      border-radius: 8px;
+      padding: 15px 30px;
+      border-radius: 980px;
       font-size: 0.95rem;
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-      transition: background-color 0.2s ease;
+      transition: background-color 0.25s var(--ease-apple), transform 0.2s var(--ease-apple);
     }
 
     .primary-btn:hover {
-      background-color: var(--accent-hover);
+      background-color: var(--apple-blue-hover);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.98);
     }
 
     .full-width {
@@ -434,23 +580,25 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
       z-index: 90;
     }
 
     .cart-drawer {
       position: fixed;
       top: 0;
-      right: -400px;
-      width: 380px;
+      right: -420px;
+      width: 400px;
       max-width: 100%;
       height: 100vh;
-      background: var(--bg-surface);
-      border-left: 1px solid var(--border-subtle);
+      background: rgba(22, 22, 23, 0.96);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid var(--border-hairline);
       z-index: 100;
       display: flex;
       flex-direction: column;
-      transition: right 0.28s ease;
+      transition: right 0.35s var(--ease-apple);
     }
 
     .cart-drawer.open {
@@ -459,8 +607,8 @@
 
     .drawer-header,
     .drawer-footer {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding: 22px 26px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .drawer-header {
@@ -469,52 +617,59 @@
       align-items: center;
     }
 
+    .drawer-header h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
     .drawer-footer {
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-hairline);
       border-bottom: none;
     }
 
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 24px;
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
     }
 
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .cart-total-row {
       display: flex;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       font-size: 1.05rem;
     }
 
     .muted {
       color: var(--text-secondary);
+      font-size: 0.85rem;
     }
 
     .empty-state {
       text-align: center;
       color: var(--text-secondary);
-      padding: 48px 0;
+      padding: 64px 0;
+      font-size: 1rem;
     }
 
-    /* Responsive für Tablets & Smartphones */
     @media (max-width: 900px) {
       .product-grid {
         grid-template-columns: repeat(2, 1fr);
       }
       .detail-layout {
         grid-template-columns: 1fr;
+        gap: 32px;
       }
     }
 
@@ -525,21 +680,22 @@
       .nav-links {
         display: none;
       }
+      .shop-graphic-box {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Navigation / Header -->
+  <!-- Apple-Style Navigation -->
   <header class="navbar">
     <div class="nav-container">
-      <!-- Logo (Klick = Home) -->
       <a href="#home" class="logo" id="logoBtn" aria-label="Zur Startseite">
         <span class="logo-mark">T</span>
         <span class="logo-text">TOBY</span>
       </a>
 
-      <!-- Menüpunkte -->
       <nav class="nav-links" id="navLinks">
         <a href="#home" class="nav-link" data-page="home">Home</a>
         <a href="#shop" class="nav-link active" data-page="shop">Shop</a>
@@ -548,111 +704,115 @@
         <a href="#info" class="nav-link" data-page="info">Info</a>
       </nav>
 
-      <!-- Rechts: Lupe (Suche) & Einkaufswagen -->
       <div class="nav-actions">
         <button class="icon-btn" id="searchToggle" aria-label="Shop durchsuchen" title="Suchen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line>
           </svg>
         </button>
 
-        <button class="icon-btn cart-btn" id="cartToggle" aria-label="Einkaufswagen öffnen" title="Einkaufswagen">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
+        <button class="icon-btn cart-btn" id="cartToggle" aria-label="Einkaufswagen öffnen" title="Einkaufstasche">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
           </svg>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
 
-    <!-- Ausklappbare Suchleiste -->
+    <!-- Spotlight Suche -->
     <div class="search-bar" id="searchBar">
       <div class="search-inner">
-        <input type="text" id="searchInput" placeholder="Shop durchsuchen (z. B. Hoodie, Print, Figur...)" />
-        <button id="searchClear" class="text-btn">Schließen</button>
+        <input type="text" id="searchInput" placeholder="Im Toby Store suchen..." />
+        <button id="searchClear" class="text-btn">Abbrechen</button>
       </div>
     </div>
   </header>
 
-  <!-- Hauptbereich: Shop-Übersicht -->
+  <!-- Shop Übersicht -->
   <main class="container" id="shopView">
     
-    <!-- Obere Leiste: Links Filter, Rechts Grafik für die Shopseite -->
+    <!-- Obere Leiste: Links Filter, Rechts Shop-Grafik -->
     <section class="shop-top-bar">
       <div class="filter-group">
         <div class="filter-item">
           <label for="filterType">Produktart</label>
-          <select id="filterType">
-            <option value="all">Alle Produktarten</option>
-            <option value="Hoodie">Hoodie</option>
-            <option value="T-Shirt">T-Shirt</option>
-            <option value="Print">Art Print</option>
-            <option value="Accessoire">Accessoire</option>
-          </select>
+          <div class="select-wrap">
+            <select id="filterType">
+              <option value="all">Alle Produktarten</option>
+              <option value="Hoodie">Hoodie</option>
+              <option value="T-Shirt">T-Shirt</option>
+              <option value="Print">Art Print</option>
+              <option value="Accessoire">Accessoire</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
         </div>
 
         <div class="filter-item">
           <label for="filterCharacter">Charakter</label>
-          <select id="filterCharacter">
-            <option value="all">Alle Charaktere</option>
-            <option value="Shadow">Shadow</option>
-            <option value="Nova">Nova</option>
-            <option value="Kuro">Kuro</option>
-            <option value="Original">Original Edition</option>
-          </select>
+          <div class="select-wrap">
+            <select id="filterCharacter">
+              <option value="all">Alle Charaktere</option>
+              <option value="Shadow">Shadow</option>
+              <option value="Nova">Nova</option>
+              <option value="Kuro">Kuro</option>
+              <option value="Original">Original Edition</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
         </div>
       </div>
 
-      <!-- Rechts: Grafik / Banner-Box für die Shopseite -->
+      <!-- Rechts: Grafik für die Shopseite -->
       <div class="shop-graphic-box">
-        <div class="graphic-content">
-          <span class="graphic-tag">DROP 01</span>
-          <p class="graphic-title">DARK EDITION</p>
-          <span class="graphic-sub">Limitierte Kollektion</span>
-        </div>
+        <span class="graphic-tag">Drop 01</span>
+        <p class="graphic-title">Dark Edition</p>
+        <span class="graphic-sub">Limitierte Kollektion</span>
       </div>
     </section>
 
     <!-- 3-Spalten Produkt-Grid -->
-    <section class="product-grid" id="productGrid">
-      <!-- Produkte werden per JavaScript geladen -->
-    </section>
+    <section class="product-grid" id="productGrid"></section>
 
     <p class="empty-state hidden" id="emptyState">Keine Produkte für diese Auswahl gefunden.</p>
   </main>
 
-  <!-- Produktdetailseite (öffnet sich bei Klick auf ein Produkt) -->
+  <!-- Produktdetailseite -->
   <main class="container hidden" id="productDetailView">
-    <button class="back-btn" id="backToShopBtn">← Zurück zum Shop</button>
-    <div class="detail-layout" id="detailContent">
-      <!-- Inhalt wird dynamisch gefüllt -->
-    </div>
+    <button class="back-btn" id="backToShopBtn">‹ Zurück zum Shop</button>
+    <div class="detail-layout" id="detailContent"></div>
   </main>
 
-  <!-- Einkaufswagen (Seitenleiste) -->
+  <!-- Warenkorb Drawer -->
   <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-header">
-      <h2>Einkaufswagen</h2>
+      <h2>Einkaufstasche</h2>
       <button class="icon-btn" id="closeCartBtn" aria-label="Schließen">✕</button>
     </div>
     <div class="drawer-body" id="cartItems">
-      <p class="muted">Dein Einkaufswagen ist aktuell leer.</p>
+      <p class="muted">Deine Einkaufstasche ist leer.</p>
     </div>
     <div class="drawer-footer">
       <div class="cart-total-row">
-        <span>Gesamt</span>
+        <span>Gesamtsumme</span>
         <strong id="cartTotal">0,00 €</strong>
       </div>
-      <button class="primary-btn full-width" id="checkoutBtn">Zur Kasse gehen</button>
+      <button class="primary-btn full-width" id="checkoutBtn">Zur Kasse</button>
     </div>
   </aside>
 
   <script>
-    // Beispiel-Produkte (kannst du beliebig anpassen & mit echten Bildern füllen)
+    const icons = {
+      Hoodie: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a3 3 0 0 0-3 3v1l-5 3 2 4 2-1v8h8v-8l2 1 2-4-5-3V6a3 3 0 0 0-3-3z"/></svg>`,
+      "T-Shirt": `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l4 2 4-2 5 3-2 4-3-1v10H8V10l-3 1-2-4 5-3z"/></svg>`,
+      Print: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>`,
+      Accessoire: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 14a8 8 0 0 1 16 0v2H4v-2z"/><path d="M20 16h2v2H2v-2h2"/></svg>`
+    };
+
     const products = [
       {
         id: 1,
@@ -660,7 +820,8 @@
         price: 79.90,
         type: "Hoodie",
         character: "Shadow",
-        description: "Schwerer 480gsm Oversize-Hoodie in Tiefschwarz mit dezentem Brust-Print und hochwertiger Stickerei."
+        sizes: ["S", "M", "L", "XL"],
+        description: "Gefertigt aus schwerer 480 gsm Bio-Baumwolle in tiefem Carbon-Schwarz. Präzise gesticktes Emblem und strukturierte Doppelkapuze."
       },
       {
         id: 2,
@@ -668,7 +829,8 @@
         price: 34.90,
         type: "T-Shirt",
         character: "Nova",
-        description: "Schlichtes Boxy-Fit T-Shirt aus 100 % gekämmter Bio-Baumwolle in Anthrazit."
+        sizes: ["S", "M", "L", "XL"],
+        description: "Schweres Boxy-Fit T-Shirt mit seidig-mattem Griff in Space Gray. Minimalistischer Front-Print mit hoher Waschbeständigkeit."
       },
       {
         id: 3,
@@ -676,7 +838,8 @@
         price: 29.00,
         type: "Print",
         character: "Kuro",
-        description: "Kunstdruck auf mattem 300g Premium-Papier. Nummeriert und limitiert."
+        sizes: ["A3", "A2"],
+        description: "Archiv-Kunstdruck auf 300g schwerem, mattem Museumspapier. Einzeln nummeriert und limitiert."
       },
       {
         id: 4,
@@ -684,30 +847,28 @@
         price: 27.50,
         type: "Accessoire",
         character: "Original",
-        description: "6-Panel Cap in gewaschenem Dunkelgrau mit tonalem Logo-Emblem."
+        sizes: ["One Size"],
+        description: "6-Panel Cap aus gewaschenem Heavy-Twill in Anthrazit mit tonalem 3D-Monogramm und gebürsteter Metallschließe."
       }
     ];
 
     let cart = [];
+    let selectedSize = "M";
 
-    // DOM-Elemente
     const productGrid = document.getElementById("productGrid");
     const emptyState = document.getElementById("emptyState");
     const filterType = document.getElementById("filterType");
     const filterCharacter = document.getElementById("filterCharacter");
     const searchInput = document.getElementById("searchInput");
     const searchBar = document.getElementById("searchBar");
-
     const shopView = document.getElementById("shopView");
     const productDetailView = document.getElementById("productDetailView");
     const detailContent = document.getElementById("detailContent");
 
-    // Preis formatieren
     function formatPrice(value) {
       return value.toFixed(2).replace(".", ",") + " €";
     }
 
-    // Produkte im Grid rendern
     function renderProducts() {
       const selectedType = filterType.value;
       const selectedChar = filterCharacter.value;
@@ -737,54 +898,79 @@
         card.className = "product-card";
         card.innerHTML = `
           <div class="product-image-wrap">
-            <span class="product-placeholder">${product.type} • ${product.character}</span>
+            <div class="product-artwork">
+              <div class="artwork-icon">${icons[product.type] || ""}</div>
+              <span class="product-placeholder">${product.type} · ${product.character}</span>
+            </div>
+            <span class="quick-view-pill">Ansehen</span>
           </div>
-          <h3 class="product-title">${product.title}</h3>
-          <p class="product-price">${formatPrice(product.price)}</p>
+          <div class="product-info">
+            <h3 class="product-title">${product.title}</h3>
+            <p class="product-price">${formatPrice(product.price)}</p>
+          </div>
         `;
         card.addEventListener("click", () => openProductDetail(product));
         productGrid.appendChild(card);
       });
     }
 
-    // Produktdetailseite öffnen
     function openProductDetail(product) {
       shopView.classList.add("hidden");
       productDetailView.classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      selectedSize = product.sizes[0];
 
       detailContent.innerHTML = `
         <div class="detail-image">
-          <span>Produktbild: ${product.title}</span>
+          <div class="artwork-icon" style="width:88px;height:88px;border-radius:24px;">${icons[product.type] || ""}</div>
+          <span>${product.title}</span>
         </div>
         <div>
           <p class="detail-meta">${product.type} · ${product.character}</p>
           <h1 class="detail-title">${product.title}</h1>
           <p class="detail-price">${formatPrice(product.price)}</p>
           <p class="detail-desc">${product.description}</p>
-          <button class="primary-btn" id="addToCartDetailBtn">In den Einkaufswagen</button>
+          
+          <span class="size-label">Ausführung wählen</span>
+          <div class="size-selector" id="sizeSelector">
+            ${product.sizes
+              .map(
+                (size, idx) =>
+                  `<button type="button" class="size-btn ${idx === 0 ? "selected" : ""}" data-size="${size}">${size}</button>`
+              )
+              .join("")}
+          </div>
+
+          <button class="primary-btn" id="addToCartDetailBtn">In die Einkaufstasche</button>
         </div>
       `;
 
+      document.querySelectorAll(".size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          selectedSize = btn.dataset.size;
+        });
+      });
+
       document.getElementById("addToCartDetailBtn").addEventListener("click", () => {
-        addToCart(product);
+        addToCart(product, selectedSize);
         openCart();
       });
     }
 
-    // Zurück zur Shop-Übersicht
     function showShopView() {
       productDetailView.classList.add("hidden");
       shopView.classList.remove("hidden");
     }
 
-    // Warenkorb-Funktionen
-    function addToCart(product) {
-      const existing = cart.find((item) => item.id === product.id);
+    function addToCart(product, size) {
+      const key = `${product.id}-${size}`;
+      const existing = cart.find((item) => item.key === key);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, qty: 1 });
+        cart.push({ ...product, size, key, qty: 1 });
       }
       updateCartUI();
     }
@@ -801,7 +987,7 @@
       cartTotal.textContent = formatPrice(totalPrice);
 
       if (cart.length === 0) {
-        cartItems.innerHTML = `<p class="muted">Dein Einkaufswagen ist aktuell leer.</p>`;
+        cartItems.innerHTML = `<p class="muted">Deine Einkaufstasche ist leer.</p>`;
         return;
       }
 
@@ -811,17 +997,17 @@
           <div class="cart-item">
             <div>
               <strong>${item.title}</strong>
-              <div class="muted">${item.qty} × ${formatPrice(item.price)}</div>
+              <div class="muted">Größe: ${item.size} · ${item.qty} × ${formatPrice(item.price)}</div>
             </div>
-            <button class="text-btn" onclick="removeFromCart(${item.id})">Entfernen</button>
+            <button class="text-btn" onclick="removeFromCart('${item.key}')">Entfernen</button>
           </div>
         `
         )
         .join("");
     }
 
-    window.removeFromCart = function (id) {
-      cart = cart.filter((item) => item.id !== id);
+    window.removeFromCart = function (key) {
+      cart = cart.filter((item) => item.key !== key);
       updateCartUI();
     };
 
@@ -835,7 +1021,6 @@
       document.getElementById("cartBackdrop").classList.add("hidden");
     }
 
-    // Event-Listener
     filterType.addEventListener("change", renderProducts);
     filterCharacter.addEventListener("change", renderProducts);
     searchInput.addEventListener("input", renderProducts);
@@ -860,7 +1045,6 @@
       showShopView();
     });
 
-    // Navigation Highlight umschalten
     document.querySelectorAll(".nav-link").forEach((link) => {
       link.addEventListener("click", (e) => {
         e.preventDefault();
@@ -872,10 +1056,9 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (cart.length === 0) return;
-      alert("Checkout-Demo: Hier binden wir als Nächstes Stripe oder PayPal an!");
+      alert("Apple-Style Checkout bereit! Sag Bescheid, wenn wir PayPal oder Stripe einbauen sollen.");
     });
 
-    // Initial laden
     renderProducts();
   </script>
 </body>
