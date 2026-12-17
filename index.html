@@ -332,11 +332,12 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      margin-bottom: 22px;
       transition: transform 0.45s var(--ease-apple);
     }
 
     .product-card:hover .product-artwork {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
     }
 
     .artwork-icon {
@@ -359,23 +360,32 @@
       text-transform: uppercase;
     }
 
+    /* Dauerhaft sichtbarer Ansehen-Button ohne Aufploppen */
     .quick-view-pill {
       position: absolute;
       bottom: 16px;
       background-color: var(--text-primary);
       color: #1c1c1e;
+      border: none;
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 980px;
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.3s var(--ease-apple), transform 0.3s var(--ease-apple);
+      cursor: pointer;
+      opacity: 1;
+      transform: none;
+      transition: background-color 0.2s var(--ease-apple), transform 0.15s var(--ease-apple);
     }
 
-    .product-card:hover .quick-view-pill {
-      opacity: 1;
-      transform: translateY(0);
+    .quick-view-pill:hover {
+      background-color: #ffffff;
+    }
+
+    .quick-view-pill:active,
+    .quick-view-pill.pressed {
+      transform: scale(0.95);
+      background-color: var(--apple-blue);
+      color: #ffffff;
     }
 
     .product-info {
@@ -732,7 +742,7 @@
           </svg>
         </button>
 
-        <button class="icon-btn cart-btn" id="cartToggle" aria-label="Einkaufswagen öffnen" title="Einkaufstasche">
+        <button class="icon-btn cart-btn" id="cartToggle" aria-label="Einkaufswagen öffnen" title="Warenkorb">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <path d="M6 7h12l1 13H5L6 7z"></path>
             <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
@@ -874,11 +884,11 @@
   <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-header">
-      <h2>Einkaufstasche</h2>
+      <h2>Warenkorb</h2>
       <button class="icon-btn" id="closeCartBtn" aria-label="Schließen">✕</button>
     </div>
     <div class="drawer-body" id="cartItems">
-      <p class="muted">Deine Einkaufstasche ist leer.</p>
+      <p class="muted">Dein Warenkorb ist leer.</p>
     </div>
     <div class="drawer-footer">
       <div class="cart-total-row">
@@ -986,13 +996,22 @@
               <div class="artwork-icon">${icons[product.type] || ""}</div>
               <span class="product-placeholder">${product.type} · ${product.character}</span>
             </div>
-            <span class="quick-view-pill">Ansehen</span>
+            <button type="button" class="quick-view-pill">Ansehen</button>
           </div>
           <div class="product-info">
             <h3 class="product-title">${product.title}</h3>
             <p class="product-price">${formatPrice(product.price)}</p>
           </div>
         `;
+        const viewBtn = card.querySelector(".quick-view-pill");
+        viewBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          viewBtn.classList.add("pressed");
+          setTimeout(() => {
+            viewBtn.classList.remove("pressed");
+            openProductDetail(product);
+          }, 90);
+        });
         card.addEventListener("click", () => openProductDetail(product));
         productGrid.appendChild(card);
       });
@@ -1025,7 +1044,7 @@
               .join("")}
           </div>
 
-          <button class="primary-btn" id="addToCartDetailBtn">In die Einkaufstasche</button>
+          <button class="primary-btn" id="addToCartDetailBtn">Zum Warenkorb hinzufügen</button>
         </div>
       `;
 
@@ -1071,7 +1090,7 @@
       cartTotal.textContent = formatPrice(totalPrice);
 
       if (cart.length === 0) {
-        cartItems.innerHTML = `<p class="muted">Deine Einkaufstasche ist leer.</p>`;
+        cartItems.innerHTML = `<p class="muted">Dein Warenkorb ist leer.</p>`;
         return;
       }
 
