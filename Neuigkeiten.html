@@ -384,13 +384,13 @@
     }
 
     .news-media {
+      width: 100%;
       aspect-ratio: 16 / 10;
       background-color: var(--bg-card-hover);
       border-bottom: 1px solid var(--border-hairline);
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       overflow: hidden;
     }
 
@@ -398,6 +398,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
       transition: transform 0.45s var(--ease-apple);
     }
@@ -407,15 +408,20 @@
     }
 
     .news-media-fallback {
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       color: var(--text-secondary);
       font-size: 0.74rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+    }
+
+    .news-media.is-fallback .news-media-fallback {
+      display: flex;
     }
 
     .news-body {
@@ -1085,12 +1091,13 @@
         const title = typeof post.title === "string" ? post.title : (post.title[currentLang] || post.title.de || "");
         const text = typeof post.text === "string" ? post.text : (post.text[currentLang] || post.text.de || "");
         const dateLabel = typeof post.date === "string" ? post.date : (post.date[currentLang] || post.date.de || "");
+        const hasImage = Boolean(post.image);
         const card = document.createElement("article");
         card.className = "news-card";
         card.innerHTML = `
           <div>
-            <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="news-media" aria-label="${title}">
-              ${post.image ? `<img src="${post.image}" alt="${title}" loading="lazy" onerror="this.remove();" />` : ""}
+            <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="news-media ${hasImage ? "" : "is-fallback"}" aria-label="${title}">
+              ${hasImage ? `<img src="${post.image}" alt="${title}" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('is-fallback');" />` : ""}
               <div class="news-media-fallback">
                 <span>${post.platform}</span>
               </div>
