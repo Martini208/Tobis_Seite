@@ -18,7 +18,28 @@
       --text-secondary: #a1a1a6;
       --apple-blue: #2997ff;
       --apple-blue-hover: #0077ed;
+      --badge-bg: #f5f5f7;
+      --badge-text: #1c1c1e;
+      --logo-filter: none;
       --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    body.light-mode {
+      --bg-main: #f5f5f7;
+      --bg-nav: #ffffff;
+      --bg-footer: #e8e8ed;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f0f0f5;
+      --bg-pill: #ffffff;
+      --border-hairline: rgba(0, 0, 0, 0.1);
+      --border-hover: rgba(0, 0, 0, 0.25);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --apple-blue: #0071e3;
+      --apple-blue-hover: #0077ed;
+      --badge-bg: #1d1d1f;
+      --badge-text: #ffffff;
+      --logo-filter: invert(1);
     }
 
     * {
@@ -38,6 +59,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background-color 0.3s var(--ease-apple), color 0.3s var(--ease-apple);
     }
 
     .hidden {
@@ -51,6 +73,7 @@
       z-index: 50;
       background-color: var(--bg-nav);
       border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
     }
 
     .nav-container {
@@ -61,6 +84,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .logo {
@@ -73,6 +97,7 @@
       letter-spacing: 0.08em;
       font-size: 1.15rem;
       transition: opacity 0.25s var(--ease-apple);
+      white-space: nowrap;
     }
 
     .logo:hover {
@@ -85,6 +110,8 @@
       border-radius: 11px;
       object-fit: cover;
       display: block;
+      filter: var(--logo-filter);
+      transition: filter 0.3s var(--ease-apple);
     }
 
     .nav-links {
@@ -102,6 +129,7 @@
       letter-spacing: -0.01em;
       padding: 29px 0;
       transition: color 0.25s var(--ease-apple);
+      white-space: nowrap;
     }
 
     .nav-link:hover {
@@ -126,15 +154,43 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .nav-control-btn,
+    .nav-currency-select {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 980px;
+      height: 32px;
+      padding: 0 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      outline: none;
+      transition: background-color 0.2s var(--ease-apple), border-color 0.2s var(--ease-apple);
+    }
+
+    .nav-control-btn:hover,
+    .nav-currency-select:hover,
+    .nav-currency-select:focus {
+      background-color: var(--bg-card-hover);
+      border-color: var(--border-hover);
+    }
+
+    .nav-currency-select option {
+      background-color: var(--bg-nav);
+      color: var(--text-primary);
     }
 
     .icon-btn {
       background: transparent;
       border: none;
       color: var(--text-primary);
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -152,10 +208,10 @@
 
     .cart-badge {
       position: absolute;
-      top: 5px;
-      right: 4px;
-      background: var(--text-primary);
-      color: #1c1c1e;
+      top: 4px;
+      right: 3px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
       font-size: 0.68rem;
       font-weight: 700;
       min-width: 16px;
@@ -334,13 +390,13 @@
       justify-content: center;
       margin-bottom: 14px;
       position: relative;
-      transition: transform 0.45s var(--ease-apple), border-color 0.35s var(--ease-apple), box-shadow 0.45s var(--ease-apple);
+      transition: transform 0.45s var(--ease-apple), border-color 0.35s var(--ease-apple), box-shadow 0.45s var(--ease-apple), background-color 0.3s var(--ease-apple);
     }
 
     .product-card:hover .product-image-wrap {
       transform: scale(1.018);
       border-color: var(--border-hover);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
     }
 
     .product-artwork {
@@ -365,7 +421,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #e5e5ea;
+      color: var(--text-primary);
     }
 
     .product-placeholder {
@@ -380,8 +436,8 @@
     .quick-view-pill {
       position: absolute;
       bottom: 16px;
-      background-color: var(--text-primary);
-      color: #1c1c1e;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
       border: none;
       font-size: 0.78rem;
       font-weight: 600;
@@ -390,11 +446,11 @@
       cursor: pointer;
       opacity: 1;
       transform: none;
-      transition: background-color 0.2s var(--ease-apple), transform 0.15s var(--ease-apple);
+      transition: opacity 0.2s var(--ease-apple), transform 0.15s var(--ease-apple);
     }
 
     .quick-view-pill:hover {
-      background-color: #ffffff;
+      opacity: 0.9;
     }
 
     .quick-view-pill:active {
@@ -567,7 +623,7 @@
       z-index: 100;
       display: flex;
       flex-direction: column;
-      transition: right 0.35s var(--ease-apple);
+      transition: right 0.35s var(--ease-apple), background-color 0.3s var(--ease-apple);
     }
 
     .cart-drawer.open {
@@ -638,6 +694,7 @@
       border-top: 1px solid var(--border-hairline);
       color: var(--text-secondary);
       margin-top: auto;
+      transition: background-color 0.3s var(--ease-apple);
     }
 
     .footer-inner {
@@ -715,14 +772,29 @@
       .footer-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .nav-links {
+        gap: 20px;
+      }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 650px) {
       .product-grid {
         grid-template-columns: 1fr;
       }
+      .nav-container {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 12px 18px;
+      }
       .nav-links {
-        gap: 20px;
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 24px;
+        padding-top: 6px;
+      }
+      .nav-link {
+        padding: 8px 0;
       }
       .footer-grid {
         grid-template-columns: 1fr;
@@ -742,12 +814,33 @@
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#home" class="nav-link" data-page="home">Home</a>
-        <a href="#shop" class="nav-link active" data-page="shop">Shop</a>
-        <a href="#neuigkeiten" class="nav-link" data-page="neuigkeiten">Neuigkeiten</a>
+        <a href="#home" class="nav-link" data-page="home" data-i18n="navHome">Home</a>
+        <a href="#shop" class="nav-link active" data-page="shop" data-i18n="navShop">Shop</a>
+        <a href="#neuigkeiten" class="nav-link" data-page="neuigkeiten" data-i18n="navNews">Neuigkeiten</a>
       </nav>
 
       <div class="nav-actions">
+        <!-- Sprache (DE/EN) -->
+        <button type="button" class="nav-control-btn" id="langToggle" title="Sprache wechseln / Change language">DE</button>
+
+        <!-- Währung (EUR/USD/GBP) -->
+        <select id="currencySelect" class="nav-currency-select" aria-label="Währung wählen" title="Währung / Currency">
+          <option value="EUR">EUR €</option>
+          <option value="USD">USD $</option>
+          <option value="GBP">GBP £</option>
+        </select>
+
+        <!-- White Mode / Dark Mode -->
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Design umschalten" title="Light / Dark Mode">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
         <button class="icon-btn" id="searchToggle" aria-label="Shop durchsuchen" title="Suchen">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <circle cx="11" cy="11" r="7.5"></circle>
@@ -769,7 +862,7 @@
     <div class="search-bar" id="searchBar">
       <div class="search-inner">
         <input type="text" id="searchInput" placeholder="Im Toby H. Store suchen..." />
-        <button id="searchClear" class="text-btn">Abbrechen</button>
+        <button id="searchClear" class="text-btn" data-i18n="cancel">Abbrechen</button>
       </div>
     </div>
   </header>
@@ -781,24 +874,24 @@
     <section class="shop-top-bar">
       <div class="filter-group">
         <div class="filter-item">
-          <label for="filterType">Produktart</label>
+          <label for="filterType" data-i18n="filterTypeLabel">Produktart</label>
           <div class="select-wrap">
             <select id="filterType">
-              <option value="all">Alle Produktarten</option>
+              <option value="all" data-i18n="allTypes">Alle Produktarten</option>
               <option value="Hoodie">Hoodie</option>
               <option value="T-Shirt">T-Shirt</option>
               <option value="Print">Art Print</option>
-              <option value="Accessoire">Accessoire</option>
+              <option value="Accessoire" data-i18n="typeAccessory">Accessoire</option>
             </select>
             <span class="select-arrow">▼</span>
           </div>
         </div>
 
         <div class="filter-item">
-          <label for="filterCharacter">Charakter</label>
+          <label for="filterCharacter" data-i18n="filterCharLabel">Charakter</label>
           <div class="select-wrap">
             <select id="filterCharacter">
-              <option value="all">Alle Charaktere</option>
+              <option value="all" data-i18n="allChars">Alle Charaktere</option>
               <option value="Shadow">Shadow</option>
               <option value="Nova">Nova</option>
               <option value="Kuro">Kuro</option>
@@ -813,12 +906,12 @@
     <!-- 3-Spalten Produkt-Grid -->
     <section class="product-grid" id="productGrid"></section>
 
-    <p class="empty-state hidden" id="emptyState">Keine Produkte für diese Auswahl gefunden.</p>
+    <p class="empty-state hidden" id="emptyState" data-i18n="emptyState">Keine Produkte für diese Auswahl gefunden.</p>
   </main>
 
   <!-- Produktdetailseite -->
   <main class="container hidden" id="productDetailView">
-    <button class="back-btn" id="backToShopBtn">‹ Zurück zum Shop</button>
+    <button class="back-btn" id="backToShopBtn" data-i18n="backToShop">‹ Zurück zum Shop</button>
     <div class="detail-layout" id="detailContent"></div>
   </main>
 
@@ -831,32 +924,32 @@
             <img src="bilder/Logo.png" alt="Toby H. Logo" class="logo-img" />
             <span class="logo-text">TOBY H.</span>
           </a>
-          <p class="footer-brand-desc">
+          <p class="footer-brand-desc" data-i18n="footerDesc">
             Schlichte Designs, limitierte Drops und ausgewählte Stücke – direkt im Toby H. Store.
           </p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Verzeichnis</h3>
+          <h3 class="footer-heading" data-i18n="footerDirectory">Verzeichnis</h3>
           <ul class="footer-list">
-            <li><a href="#home" class="footer-link">Home</a></li>
-            <li><a href="#shop" class="footer-link">Shop</a></li>
-            <li><a href="#neuigkeiten" class="footer-link">Neuigkeiten</a></li>
+            <li><a href="#home" class="footer-link" data-i18n="navHome">Home</a></li>
+            <li><a href="#shop" class="footer-link" data-i18n="navShop">Shop</a></li>
+            <li><a href="#neuigkeiten" class="footer-link" data-i18n="navNews">Neuigkeiten</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Informationen</h3>
+          <h3 class="footer-heading" data-i18n="footerInfo">Informationen</h3>
           <ul class="footer-list">
-            <li><a href="#versand" class="footer-link" onclick="event.preventDefault(); alert('Versandinfos folgen in Kürze.');">Versand &amp; Lieferung</a></li>
-            <li><a href="#kontakt" class="footer-link" onclick="event.preventDefault(); alert('Kontakt: kontakt@toby-h.de');">Kontakt</a></li>
-            <li><a href="#impressum" class="footer-link" onclick="event.preventDefault(); alert('Impressum wird ergänzt.');">Impressum</a></li>
-            <li><a href="#datenschutz" class="footer-link" onclick="event.preventDefault(); alert('Datenschutz wird ergänzt.');">Datenschutz</a></li>
+            <li><a href="#versand" class="footer-link" data-i18n="infoShipping" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Versandinfos folgen in Kürze.' : 'Shipping info coming soon.');">Versand &amp; Lieferung</a></li>
+            <li><a href="#kontakt" class="footer-link" data-i18n="infoContact" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Kontakt: kontakt@toby-h.de' : 'Contact: kontakt@toby-h.de');">Kontakt</a></li>
+            <li><a href="#impressum" class="footer-link" data-i18n="infoImprint" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Impressum wird ergänzt.' : 'Imprint will be added soon.');">Impressum</a></li>
+            <li><a href="#datenschutz" class="footer-link" data-i18n="infoPrivacy" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Datenschutz wird ergänzt.' : 'Privacy policy will be added soon.');">Datenschutz</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">Social Media</h3>
+          <h3 class="footer-heading" data-i18n="footerSocial">Social Media</h3>
           <ul class="footer-list">
             <li>
               <a href="https://www.instagram.com/tobyhesslewood/" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -887,8 +980,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Shop - Toby H. Alle Rechte vorbehalten.</span>
-        <span>Alle Preise inkl. MwSt.</span>
+        <span data-i18n="footerCopy">© 2026 Shop - Toby H. Alle Rechte vorbehalten.</span>
+        <span data-i18n="footerVat">Alle Preise inkl. MwSt.</span>
       </div>
     </div>
   </footer>
@@ -897,22 +990,99 @@
   <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
     <div class="drawer-header">
-      <h2>Warenkorb</h2>
+      <h2 data-i18n="cartTitle">Warenkorb</h2>
       <button class="icon-btn" id="closeCartBtn" aria-label="Schließen">✕</button>
     </div>
     <div class="drawer-body" id="cartItems">
-      <p class="muted">Dein Warenkorb ist leer.</p>
+      <p class="muted" data-i18n="cartEmpty">Dein Warenkorb ist leer.</p>
     </div>
     <div class="drawer-footer">
       <div class="cart-total-row">
-        <span>Gesamtsumme</span>
+        <span data-i18n="cartTotal">Gesamtsumme</span>
         <strong id="cartTotal">0,00 €</strong>
       </div>
-      <button class="primary-btn full-width" id="checkoutBtn">Zur Kasse</button>
+      <button class="primary-btn full-width" id="checkoutBtn" data-i18n="checkout">Zur Kasse</button>
     </div>
   </aside>
 
   <script>
+    const translations = {
+      de: {
+        navHome: "Home",
+        navShop: "Shop",
+        navNews: "Neuigkeiten",
+        searchPlaceholder: "Im Toby H. Store suchen...",
+        cancel: "Abbrechen",
+        filterTypeLabel: "Produktart",
+        filterCharLabel: "Charakter",
+        allTypes: "Alle Produktarten",
+        typeAccessory: "Accessoire",
+        allChars: "Alle Charaktere",
+        emptyState: "Keine Produkte für diese Auswahl gefunden.",
+        viewBtn: "Ansehen",
+        backToShop: "‹ Zurück zum Shop",
+        chooseSize: "Ausführung wählen",
+        addToCart: "Zum Warenkorb hinzufügen",
+        cartTitle: "Warenkorb",
+        cartEmpty: "Dein Warenkorb ist leer.",
+        cartTotal: "Gesamtsumme",
+        checkout: "Zur Kasse",
+        sizeLabel: "Größe",
+        removeBtn: "Entfernen",
+        footerDesc: "Schlichte Designs, limitierte Drops und ausgewählte Stücke – direkt im Toby H. Store.",
+        footerDirectory: "Verzeichnis",
+        footerInfo: "Informationen",
+        infoShipping: "Versand & Lieferung",
+        infoContact: "Kontakt",
+        infoImprint: "Impressum",
+        infoPrivacy: "Datenschutz",
+        footerSocial: "Social Media",
+        footerCopy: "© 2026 Shop - Toby H. Alle Rechte vorbehalten.",
+        footerVat: "Alle Preise inkl. MwSt.",
+        checkoutAlert: "Checkout bereit! Sag Bescheid, wenn wir PayPal oder Stripe einbauen sollen."
+      },
+      en: {
+        navHome: "Home",
+        navShop: "Shop",
+        navNews: "News",
+        searchPlaceholder: "Search Toby H. Store...",
+        cancel: "Cancel",
+        filterTypeLabel: "Product Type",
+        filterCharLabel: "Character",
+        allTypes: "All Product Types",
+        typeAccessory: "Accessory",
+        allChars: "All Characters",
+        emptyState: "No products found for this selection.",
+        viewBtn: "View",
+        backToShop: "‹ Back to Shop",
+        chooseSize: "Select Option",
+        addToCart: "Add to Cart",
+        cartTitle: "Cart",
+        cartEmpty: "Your cart is empty.",
+        cartTotal: "Total",
+        checkout: "Checkout",
+        sizeLabel: "Size",
+        removeBtn: "Remove",
+        footerDesc: "Clean designs, limited drops and curated pieces – directly at the Toby H. Store.",
+        footerDirectory: "Directory",
+        footerInfo: "Information",
+        infoShipping: "Shipping & Delivery",
+        infoContact: "Contact",
+        infoImprint: "Imprint",
+        infoPrivacy: "Privacy Policy",
+        footerSocial: "Social Media",
+        footerCopy: "© 2026 Shop - Toby H. All rights reserved.",
+        footerVat: "All prices incl. VAT.",
+        checkoutAlert: "Checkout ready! Let me know when you want to add PayPal or Stripe."
+      }
+    };
+
+    const currencies = {
+      EUR: { rate: 1, symbol: "€", locale: "de-DE" },
+      USD: { rate: 1.08, symbol: "$", locale: "en-US" },
+      GBP: { rate: 0.85, symbol: "£", locale: "en-GB" }
+    };
+
     const icons = {
       Hoodie: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a3 3 0 0 0-3 3v1l-5 3 2 4 2-1v8h8v-8l2 1 2-4-5-3V6a3 3 0 0 0-3-3z"/></svg>`,
       "T-Shirt": `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4l4 2 4-2 5 3-2 4-3-1v10H8V10l-3 1-2-4 5-3z"/></svg>`,
@@ -924,43 +1094,58 @@
       {
         id: 1,
         title: "Shadow Heavy Hoodie",
-        price: 79.90,
+        priceEUR: 79.90,
         type: "Hoodie",
         character: "Shadow",
         sizes: ["S", "M", "L", "XL"],
-        description: "Gefertigt aus schwerer 480 gsm Bio-Baumwolle in tiefem Carbon-Schwarz. Präzise gesticktes Emblem und strukturierte Doppelkapuze."
+        description: {
+          de: "Gefertigt aus schwerer 480 gsm Bio-Baumwolle in tiefem Carbon-Schwarz. Präzise gesticktes Emblem und strukturierte Doppelkapuze.",
+          en: "Crafted from heavyweight 480 gsm organic cotton in deep carbon black. Precision embroidered emblem and structured double-lined hood."
+        }
       },
       {
         id: 2,
         title: "Nova Minimal Tee",
-        price: 34.90,
+        priceEUR: 34.90,
         type: "T-Shirt",
         character: "Nova",
         sizes: ["S", "M", "L", "XL"],
-        description: "Schweres Boxy-Fit T-Shirt mit seidig-mattem Griff in Space Gray. Minimalistischer Front-Print mit hoher Waschbeständigkeit."
+        description: {
+          de: "Schweres Boxy-Fit T-Shirt mit seidig-mattem Griff in Space Gray. Minimalistischer Front-Print mit hoher Waschbeständigkeit.",
+          en: "Heavyweight boxy-fit tee with a smooth matte finish in space gray. Minimal front print built to last."
+        }
       },
       {
         id: 3,
         title: "Kuro Collector Print A2",
-        price: 29.00,
+        priceEUR: 29.00,
         type: "Print",
         character: "Kuro",
         sizes: ["A3", "A2"],
-        description: "Archiv-Kunstdruck auf 300g schwerem, mattem Museumspapier. Einzeln nummeriert und limitiert."
+        description: {
+          de: "Archiv-Kunstdruck auf 300g schwerem, mattem Museumspapier. Einzeln nummeriert und limitiert.",
+          en: "Archival art print on 300g matte museum-grade paper. Individually numbered and limited edition."
+        }
       },
       {
         id: 4,
         title: "Toby H. Signature Cap",
-        price: 27.50,
+        priceEUR: 27.50,
         type: "Accessoire",
         character: "Original",
         sizes: ["One Size"],
-        description: "6-Panel Cap aus gewaschenem Heavy-Twill in Anthrazit mit tonalem 3D-Monogramm und gebürsteter Metallschließe."
+        description: {
+          de: "6-Panel Cap aus gewaschenem Heavy-Twill in Anthrazit mit tonalem 3D-Monogramm und gebürsteter Metallschließe.",
+          en: "6-panel cap in washed heavyweight anthracite twill featuring tonal 3D monogram embroidery and brushed metal buckle."
+        }
       }
     ];
 
     let cart = [];
     let selectedSize = "M";
+    let currentLang = "de";
+    let currentCurrency = "EUR";
+    let activeProduct = null;
 
     const productGrid = document.getElementById("productGrid");
     const emptyState = document.getElementById("emptyState");
@@ -978,11 +1163,34 @@
       el.classList.add("page-reveal");
     }
 
-    function formatPrice(value) {
-      return value.toFixed(2).replace(".", ",") + " €";
+    function formatPrice(valueEUR) {
+      const cfg = currencies[currentCurrency];
+      const converted = valueEUR * cfg.rate;
+      const num = converted.toFixed(2);
+      if (currentCurrency === "EUR") {
+        return num.replace(".", ",") + " €";
+      }
+      return cfg.symbol + num;
+    }
+
+    function applyTranslations() {
+      const t = translations[currentLang];
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      searchInput.placeholder = t.searchPlaceholder;
+      document.getElementById("langToggle").textContent = currentLang.toUpperCase();
+      renderProducts();
+      updateCartUI();
+      if (activeProduct && !productDetailView.classList.contains("hidden")) {
+        renderProductDetail(activeProduct, false);
+      }
     }
 
     function renderProducts() {
+      const t = translations[currentLang];
       const selectedType = filterType.value;
       const selectedChar = filterCharacter.value;
       const query = searchInput.value.trim().toLowerCase();
@@ -1015,29 +1223,33 @@
               <div class="artwork-icon">${icons[product.type] || ""}</div>
               <span class="product-placeholder">${product.type} · ${product.character}</span>
             </div>
-            <button type="button" class="quick-view-pill">Ansehen</button>
+            <button type="button" class="quick-view-pill">${t.viewBtn}</button>
           </div>
           <div class="product-info">
             <h3 class="product-title">${product.title}</h3>
-            <p class="product-price">${formatPrice(product.price)}</p>
+            <p class="product-price">${formatPrice(product.priceEUR)}</p>
           </div>
         `;
         const viewBtn = card.querySelector(".quick-view-pill");
         viewBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          openProductDetail(product);
+          renderProductDetail(product, true);
         });
-        card.addEventListener("click", () => openProductDetail(product));
+        card.addEventListener("click", () => renderProductDetail(product, true));
         productGrid.appendChild(card);
       });
     }
 
-    function openProductDetail(product) {
+    function renderProductDetail(product, animate) {
+      const t = translations[currentLang];
+      activeProduct = product;
       shopView.classList.add("hidden");
       productDetailView.classList.remove("hidden");
-      triggerReveal(productDetailView);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      selectedSize = product.sizes[0];
+      if (animate) {
+        triggerReveal(productDetailView);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        selectedSize = product.sizes[0];
+      }
 
       detailContent.innerHTML = `
         <div class="detail-image">
@@ -1047,20 +1259,20 @@
         <div>
           <p class="detail-meta">${product.type} · ${product.character}</p>
           <h1 class="detail-title">${product.title}</h1>
-          <p class="detail-price">${formatPrice(product.price)}</p>
-          <p class="detail-desc">${product.description}</p>
+          <p class="detail-price">${formatPrice(product.priceEUR)}</p>
+          <p class="detail-desc">${product.description[currentLang]}</p>
           
-          <span class="size-label">Ausführung wählen</span>
+          <span class="size-label">${t.chooseSize}</span>
           <div class="size-selector" id="sizeSelector">
             ${product.sizes
               .map(
-                (size, idx) =>
-                  `<button type="button" class="size-btn ${idx === 0 ? "selected" : ""}" data-size="${size}">${size}</button>`
+                (size) =>
+                  `<button type="button" class="size-btn ${size === selectedSize ? "selected" : ""}" data-size="${size}">${size}</button>`
               )
               .join("")}
           </div>
 
-          <button class="primary-btn" id="addToCartDetailBtn">Zum Warenkorb hinzufügen</button>
+          <button class="primary-btn" id="addToCartDetailBtn">${t.addToCart}</button>
         </div>
       `;
 
@@ -1079,6 +1291,7 @@
     }
 
     function showShopView() {
+      activeProduct = null;
       productDetailView.classList.add("hidden");
       shopView.classList.remove("hidden");
       triggerReveal(shopView);
@@ -1096,18 +1309,19 @@
     }
 
     function updateCartUI() {
+      const t = translations[currentLang];
       const cartItems = document.getElementById("cartItems");
       const cartCount = document.getElementById("cartCount");
       const cartTotal = document.getElementById("cartTotal");
 
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const totalPriceEUR = cart.reduce((sum, item) => sum + item.priceEUR * item.qty, 0);
 
       cartCount.textContent = totalQty;
-      cartTotal.textContent = formatPrice(totalPrice);
+      cartTotal.textContent = formatPrice(totalPriceEUR);
 
       if (cart.length === 0) {
-        cartItems.innerHTML = `<p class="muted">Dein Warenkorb ist leer.</p>`;
+        cartItems.innerHTML = `<p class="muted">${t.cartEmpty}</p>`;
         return;
       }
 
@@ -1117,9 +1331,9 @@
           <div class="cart-item">
             <div>
               <strong>${item.title}</strong>
-              <div class="muted">Größe: ${item.size} · ${item.qty} × ${formatPrice(item.price)}</div>
+              <div class="muted">${t.sizeLabel}: ${item.size} · ${item.qty} × ${formatPrice(item.priceEUR)}</div>
             </div>
-            <button class="text-btn" onclick="removeFromCart('${item.key}')">Entfernen</button>
+            <button class="text-btn" onclick="removeFromCart('${item.key}')">${t.removeBtn}</button>
           </div>
         `
         )
@@ -1140,6 +1354,29 @@
       document.getElementById("cartDrawer").classList.remove("open");
       document.getElementById("cartBackdrop").classList.add("hidden");
     }
+
+    // Sprache umschalten
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "de" ? "en" : "de";
+      applyTranslations();
+    });
+
+    // Währung wechseln
+    document.getElementById("currencySelect").addEventListener("change", (e) => {
+      currentCurrency = e.target.value;
+      renderProducts();
+      updateCartUI();
+      if (activeProduct && !productDetailView.classList.contains("hidden")) {
+        renderProductDetail(activeProduct, false);
+      }
+    });
+
+    // White Mode / Dark Mode umschalten
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light-mode");
+      document.getElementById("themeIconSun").classList.toggle("hidden", isLight);
+      document.getElementById("themeIconMoon").classList.toggle("hidden", !isLight);
+    });
 
     filterType.addEventListener("change", renderProducts);
     filterCharacter.addEventListener("change", renderProducts);
@@ -1183,7 +1420,7 @@
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       if (cart.length === 0) return;
-      alert("Checkout bereit! Sag Bescheid, wenn wir PayPal oder Stripe einbauen sollen.");
+      alert(translations[currentLang].checkoutAlert);
     });
 
     renderProducts();
