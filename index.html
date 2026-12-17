@@ -227,15 +227,15 @@
       padding: 40px 28px 80px;
     }
 
-    /* Weiches Einblenden der Produktseite */
+    /* Etwas langsamere, sanfte Einblendung */
     .page-reveal {
-      animation: pageFadeIn 0.38s var(--ease-apple) both;
+      animation: pageFadeIn 0.55s var(--ease-apple) both;
     }
 
     @keyframes pageFadeIn {
       from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(16px);
       }
       to {
         opacity: 1;
