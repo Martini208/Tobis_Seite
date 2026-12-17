@@ -227,6 +227,22 @@
       padding: 40px 28px 80px;
     }
 
+    /* Weiches Einblenden der Produktseite */
+    .page-reveal {
+      animation: pageFadeIn 0.38s var(--ease-apple) both;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* Top-Leiste: Nur Filter links */
     .shop-top-bar {
       display: flex;
@@ -332,6 +348,7 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      margin-bottom: 22px;
       transition: transform 0.45s var(--ease-apple);
     }
 
@@ -359,7 +376,7 @@
       text-transform: uppercase;
     }
 
-    /* Erscheint weich erst beim Drücken (kein Hover-Aufploppen) */
+    /* Statisch sichtbarer Ansehen-Button */
     .quick-view-pill {
       position: absolute;
       bottom: 16px;
@@ -370,16 +387,18 @@
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 980px;
-      opacity: 0;
-      transform: translateY(3px) scale(0.97);
-      pointer-events: none;
-      transition: opacity 0.22s var(--ease-apple), transform 0.22s var(--ease-apple);
+      cursor: pointer;
+      opacity: 1;
+      transform: none;
+      transition: background-color 0.2s var(--ease-apple), transform 0.15s var(--ease-apple);
     }
 
-    .product-card:active .quick-view-pill,
-    .product-card.pressed .quick-view-pill {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    .quick-view-pill:hover {
+      background-color: #ffffff;
+    }
+
+    .quick-view-pill:active {
+      transform: scale(0.96);
     }
 
     .product-info {
@@ -953,6 +972,12 @@
     const productDetailView = document.getElementById("productDetailView");
     const detailContent = document.getElementById("detailContent");
 
+    function triggerReveal(el) {
+      el.classList.remove("page-reveal");
+      void el.offsetWidth;
+      el.classList.add("page-reveal");
+    }
+
     function formatPrice(value) {
       return value.toFixed(2).replace(".", ",") + " €";
     }
@@ -990,23 +1015,19 @@
               <div class="artwork-icon">${icons[product.type] || ""}</div>
               <span class="product-placeholder">${product.type} · ${product.character}</span>
             </div>
-            <span class="quick-view-pill">Ansehen</span>
+            <button type="button" class="quick-view-pill">Ansehen</button>
           </div>
           <div class="product-info">
             <h3 class="product-title">${product.title}</h3>
             <p class="product-price">${formatPrice(product.price)}</p>
           </div>
         `;
-        card.addEventListener("pointerdown", () => card.classList.add("pressed"));
-        card.addEventListener("pointerup", () => card.classList.remove("pressed"));
-        card.addEventListener("pointerleave", () => card.classList.remove("pressed"));
-        card.addEventListener("click", () => {
-          card.classList.add("pressed");
-          setTimeout(() => {
-            card.classList.remove("pressed");
-            openProductDetail(product);
-          }, 140);
+        const viewBtn = card.querySelector(".quick-view-pill");
+        viewBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openProductDetail(product);
         });
+        card.addEventListener("click", () => openProductDetail(product));
         productGrid.appendChild(card);
       });
     }
@@ -1014,6 +1035,7 @@
     function openProductDetail(product) {
       shopView.classList.add("hidden");
       productDetailView.classList.remove("hidden");
+      triggerReveal(productDetailView);
       window.scrollTo({ top: 0, behavior: "smooth" });
       selectedSize = product.sizes[0];
 
@@ -1059,6 +1081,7 @@
     function showShopView() {
       productDetailView.classList.add("hidden");
       shopView.classList.remove("hidden");
+      triggerReveal(shopView);
     }
 
     function addToCart(product, size) {
