@@ -2,6 +2,7 @@ import fs from "node:fs";
 
 const CHANNEL_ID = "UCyM7uZhgIKugvQH7dXReK-A";
 const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
+const NG_FILE = "ng-posts.json";
 const OUTPUT_FILE = "posts.json";
 
 function decodeXml(str = "") {
@@ -23,12 +24,24 @@ function extractLink(block) {
   return match ? decodeXml(match[1].trim()) : "";
 }
 
+function loadExtraPosts(filePath) {
+  try {
+    if (!fs.existsSync(filePath)) return [];
+    const raw = fs.readFileSync(filePath, "utf8");
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.warn(`Hinweis: ${filePath} konnte nicht gelesen werden:`, err.message);
+    return [];
+  }
+}
+
 const res = await fetch(FEED_URL);
 if (!res.ok) {
   throw new Error(`YouTube Feed Fehler: HTTP ${res.status}`);
 }
-const xml = await res.text();
 
+const xml = await res.text();
 const entries = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gi)].map((m) => m[1]);
 
 const ytPosts = entries.slice(0, 12).map((entry, index) => {
@@ -51,17 +64,11 @@ const ytPosts = entries.slice(0, 12).map((entry, index) => {
   };
 });
 
-// Bestehende Nicht-YouTube-Posts (z. B. Instagram / Twitter / Newgrounds) behalten, falls vorhanden
-let existingOtherPosts = [];
-if (fs.existsSync(OUTPUT_FILE)) {
-  try {
-    const current = JSON.parse(fs.readFileSync(OUTPUT_FILE, "utf8"));
-    if (Array.isArray(current)) {
-      existingOtherPosts = current.filter((p) => p.platform !== "YouTube");
-    }
-  } catch (_) {}
-}
+const ngPosts = loadExtraPosts(NG_FILE);
 
-const merged = [...ytPosts, ...existingOtherPosts];
-fs.writeFileSync(OUTPUT_FILE, JSON.stringify(merged, null, 2) + "\n", "utf8");
-console.log(`${ytPosts.length} YouTube-Beiträge in ${OUTPUT_FILE} geschrieben.`);
+const mergedPosts = [...ytPosts, ...ngPosts].sort((a, b) =>
+  String(b.date || "").localeCompare(String(a.date || ""))
+);
+
+fs.writeFileSync(OUTPUT_FILE, JSON.stringify(mergedPosts, null, 2) + "\n", "utf8");
+console.log(`Erfolgreich ${mergedPosts.length} Posts (${ytPosts.length} YouTube, ${ngPosts.length} Newgrounds) in ${OUTPUT_FILE} geschrieben.`);
