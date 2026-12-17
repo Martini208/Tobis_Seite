@@ -157,18 +157,6 @@
       gap: 8px;
     }
 
-    .currency-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .rate-label {
-      font-size: 0.72rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
     .nav-control-btn,
     .nav-currency-select {
       background-color: transparent;
@@ -773,10 +761,7 @@
       color: var(--text-secondary);
     }
 
-    @media (max-width: 960px) {
-      .rate-label {
-        display: none;
-      }
+    @media (max-width: 900px) {
       .product-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -838,16 +823,13 @@
         <!-- Sprache (DE/EN) -->
         <button type="button" class="nav-control-btn" id="langToggle" title="Sprache wechseln / Change language">DE</button>
 
-        <!-- Währung (EUR/USD/GBP/PLN) + aktueller Kurs -->
-        <div class="currency-box">
-          <span class="rate-label" id="rateDisplay">1 EUR = 1,00 EUR</span>
-          <select id="currencySelect" class="nav-currency-select" aria-label="Währung wählen" title="Währung / Currency">
-            <option value="EUR">EUR €</option>
-            <option value="USD">USD $</option>
-            <option value="GBP">GBP £</option>
-            <option value="PLN">PLN zł</option>
-          </select>
-        </div>
+        <!-- Währung (EUR/USD/GBP/PLN) -->
+        <select id="currencySelect" class="nav-currency-select" aria-label="Währung wählen" title="Währung / Currency">
+          <option value="EUR">EUR €</option>
+          <option value="USD">USD $</option>
+          <option value="GBP">GBP £</option>
+          <option value="PLN">PLN zł</option>
+        </select>
 
         <!-- White Mode / Dark Mode -->
         <button type="button" class="icon-btn" id="themeToggle" aria-label="Design umschalten" title="Light / Dark Mode">
@@ -1177,18 +1159,11 @@
     const shopView = document.getElementById("shopView");
     const productDetailView = document.getElementById("productDetailView");
     const detailContent = document.getElementById("detailContent");
-    const rateDisplay = document.getElementById("rateDisplay");
 
     function triggerReveal(el) {
       el.classList.remove("page-reveal");
       void el.offsetWidth;
       el.classList.add("page-reveal");
-    }
-
-    function updateRateDisplay() {
-      const cfg = currencies[currentCurrency];
-      const formattedRate = cfg.rate.toFixed(2).replace(".", ",");
-      rateDisplay.textContent = `1 EUR = ${formattedRate} ${currentCurrency}`;
     }
 
     async function fetchLiveRates() {
@@ -1223,7 +1198,6 @@
     }
 
     function refreshPrices() {
-      updateRateDisplay();
       renderProducts();
       updateCartUI();
       if (activeProduct && !productDetailView.classList.contains("hidden")) {
@@ -1415,7 +1389,7 @@
       applyTranslations();
     });
 
-    // Währung wechseln + aktuellen Kurs abrufen/anzeigen
+    // Währung wechseln + aktuellen Kurs abrufen/berechnen
     document.getElementById("currencySelect").addEventListener("change", (e) => {
       currentCurrency = e.target.value;
       refreshPrices();
@@ -1474,7 +1448,6 @@
       alert(translations[currentLang].checkoutAlert);
     });
 
-    updateRateDisplay();
     renderProducts();
     fetchLiveRates();
   </script>
