@@ -332,7 +332,6 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
       transition: transform 0.45s var(--ease-apple);
     }
 
@@ -360,7 +359,7 @@
       text-transform: uppercase;
     }
 
-    /* Dauerhaft sichtbarer Ansehen-Button ohne Aufploppen */
+    /* Erscheint weich erst beim Drücken (kein Hover-Aufploppen) */
     .quick-view-pill {
       position: absolute;
       bottom: 16px;
@@ -371,21 +370,16 @@
       font-weight: 600;
       padding: 6px 14px;
       border-radius: 980px;
-      cursor: pointer;
+      opacity: 0;
+      transform: translateY(3px) scale(0.97);
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-apple), transform 0.22s var(--ease-apple);
+    }
+
+    .product-card:active .quick-view-pill,
+    .product-card.pressed .quick-view-pill {
       opacity: 1;
-      transform: none;
-      transition: background-color 0.2s var(--ease-apple), transform 0.15s var(--ease-apple);
-    }
-
-    .quick-view-pill:hover {
-      background-color: #ffffff;
-    }
-
-    .quick-view-pill:active,
-    .quick-view-pill.pressed {
-      transform: scale(0.95);
-      background-color: var(--apple-blue);
-      color: #ffffff;
+      transform: translateY(0) scale(1);
     }
 
     .product-info {
@@ -996,23 +990,23 @@
               <div class="artwork-icon">${icons[product.type] || ""}</div>
               <span class="product-placeholder">${product.type} · ${product.character}</span>
             </div>
-            <button type="button" class="quick-view-pill">Ansehen</button>
+            <span class="quick-view-pill">Ansehen</span>
           </div>
           <div class="product-info">
             <h3 class="product-title">${product.title}</h3>
             <p class="product-price">${formatPrice(product.price)}</p>
           </div>
         `;
-        const viewBtn = card.querySelector(".quick-view-pill");
-        viewBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          viewBtn.classList.add("pressed");
+        card.addEventListener("pointerdown", () => card.classList.add("pressed"));
+        card.addEventListener("pointerup", () => card.classList.remove("pressed"));
+        card.addEventListener("pointerleave", () => card.classList.remove("pressed"));
+        card.addEventListener("click", () => {
+          card.classList.add("pressed");
           setTimeout(() => {
-            viewBtn.classList.remove("pressed");
+            card.classList.remove("pressed");
             openProductDetail(product);
-          }, 90);
+          }, 140);
         });
-        card.addEventListener("click", () => openProductDetail(product));
         productGrid.appendChild(card);
       });
     }
