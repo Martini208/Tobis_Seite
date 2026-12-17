@@ -376,11 +376,10 @@
       background-color: var(--bg-card);
       border: 1px solid var(--border-hairline);
       border-radius: 22px;
-      padding: 24px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
       transition: transform 0.45s var(--ease-apple), border-color 0.35s var(--ease-apple), box-shadow 0.45s var(--ease-apple), background-color 0.3s var(--ease-apple);
     }
 
@@ -390,12 +389,51 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
     }
 
+    .news-media {
+      aspect-ratio: 16 / 10;
+      background-color: var(--bg-card-hover);
+      border-bottom: 1px solid var(--border-hairline);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .news-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s var(--ease-apple);
+    }
+
+    .news-card:hover .news-media img {
+      transform: scale(1.03);
+    }
+
+    .news-media-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .news-body {
+      padding: 22px 24px 0;
+    }
+
     .news-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .news-platform {
@@ -429,11 +467,12 @@
     }
 
     .news-footer {
+      margin: 18px 24px 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-hairline);
       font-size: 0.8rem;
       color: var(--text-secondary);
     }
@@ -899,6 +938,7 @@
       PLN: { rate: 4.28, symbol: "zł", suffix: true }
     };
 
+    // Trag hier bei `image` den Pfad zu deinem Bild aus `bilder/` ein und bei `url` den direkten Link zum jeweiligen Beitrag.
     const socialPosts = [
       {
         id: 1,
@@ -913,6 +953,7 @@
           de: "Die Stoffgrammatur und Stickdetails am Shadow Hoodie sitzen jetzt genau so, wie ich es mir vorgestellt habe.",
           en: "Fabric weight and embroidery details on the Shadow Hoodie are finally dialed in just how I envisioned."
         },
+        image: "bilder/post-instagram.jpg",
         url: "https://www.instagram.com/tobyhesslewood/"
       },
       {
@@ -928,6 +969,7 @@
           de: "Habe heute Abend ein paar neue Silhouetten für Nova und Kuro skizziert – welche Richtung gefällt euch mehr?",
           en: "Sketched a few fresh silhouettes for Nova and Kuro tonight – which direction do you prefer?"
         },
+        image: "bilder/post-twitter.jpg",
         url: "https://x.com/tobyhesslewood"
       },
       {
@@ -943,6 +985,7 @@
           de: "Ein kurzer Einblick in den Arbeitsablauf, Papiermuster und wie die Art Prints im Studio entstehen.",
           en: "A quick look at the workflow, paper stocks, and how the art prints come together in the studio."
         },
+        image: "bilder/post-youtube.jpg",
         url: "https://www.youtube.com/channel/UCyM7uZhgIKugvQH7dXReK-A"
       },
       {
@@ -958,6 +1001,7 @@
           de: "Habe die finale Illustration hochgeladen und ein paar ältere Entwürfe aus dem Archiv sortiert.",
           en: "Uploaded the finished illustration and sorted through a few older drafts from the archive."
         },
+        image: "bilder/post-newgrounds.jpg",
         url: "https://tobyhesslewood.newgrounds.com/"
       }
     ];
@@ -1037,16 +1081,25 @@
       newsEmptyState.classList.add("hidden");
 
       filtered.forEach((post) => {
+        const title = post.title[currentLang];
         const card = document.createElement("article");
         card.className = "news-card";
         card.innerHTML = `
           <div>
-            <div class="news-top">
-              <span class="news-platform">${post.platform}</span>
-              <span class="news-date">${post.date[currentLang]}</span>
+            <a href="${post.url}" target="_blank" rel="noopener noreferrer" class="news-media" aria-label="${title}">
+              ${post.image ? `<img src="${post.image}" alt="${title}" loading="lazy" onerror="this.remove();" />` : ""}
+              <div class="news-media-fallback">
+                <span>${post.platform}</span>
+              </div>
+            </a>
+            <div class="news-body">
+              <div class="news-top">
+                <span class="news-platform">${post.platform}</span>
+                <span class="news-date">${post.date[currentLang]}</span>
+              </div>
+              <h3 class="news-title">${title}</h3>
+              <p class="news-text">${post.text[currentLang]}</p>
             </div>
-            <h3 class="news-title">${post.title[currentLang]}</h3>
-            <p class="news-text">${post.text[currentLang]}</p>
           </div>
           <div class="news-footer">
             <span>${post.handle}</span>
