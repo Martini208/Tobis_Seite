@@ -8,6 +8,12 @@
     :root {
       --bg: #4a4a4e;
       --surface: #212124;
+      --bg-footer: #242427;
+      --bg-card-hover: #363639;
+      --border-hairline: rgba(255, 255, 255, 0.12);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
       --card: #28282a;
       --card-hover: #303034;
       --border: #3a3a3f;
@@ -376,7 +382,32 @@
       margin-top: 8px;
     }
 
-    /* Footer-Verzeichnis in abgesetztem Grauton */
+    /* Footer-Logo & Verzeichnis wie bei index.html */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 1.15rem;
+      transition: opacity 0.25s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .logo:hover {
+      opacity: 0.85;
+    }
+
+    .logo-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      object-fit: cover;
+      display: block;
+    }
+
     .site-footer {
       background-color: var(--bg-footer);
       border-top: 1px solid var(--border-hairline);
@@ -450,43 +481,30 @@
     }
 
     @media (max-width: 900px) {
-      .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .detail-layout {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
       .footer-grid {
         grid-template-columns: repeat(2, 1fr);
       }
-      .nav-links {
-        gap: 20px;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .main-nav {
+        gap: 18px;
       }
     }
 
     @media (max-width: 650px) {
-      .product-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-container {
-        flex-wrap: wrap;
-        height: auto;
-        padding: 12px 18px;
-      }
-      .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        gap: 24px;
-        padding-top: 6px;
-      }
-      .nav-link {
-        padding: 8px 0;
-      }
       .footer-grid {
         grid-template-columns: 1fr;
         gap: 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .header-actions {
+        display: none;
       }
     }
   </style>
@@ -506,7 +524,7 @@
 
       <nav class="main-nav">
         <a href="Home.html" class="nav-link active">Home</a>
-       <a href="index.html" class="nav-link" data-i18n="navShop">Shop</a>
+        <a href="index.html" class="nav-link" data-i18n="navShop">Shop</a>
         <a href="Neuigkeiten.html" class="nav-link">Neuigkeiten</a>
       </nav>
 
@@ -549,7 +567,7 @@
           </svg>
         </div>
         <span class="banner-label">Featured · Bild Platzhalter 1</span>
-        <a href="Shop.html" class="white-pill">Ansehen</a>
+        <a href="index.html" class="white-pill">Ansehen</a>
       </div>
 
       <div class="banner-card">
@@ -580,7 +598,7 @@
   </main>
 
   <!-- FOOTER -->
-   <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer" id="siteFooter">
     <div class="footer-inner">
       <div class="footer-grid">
         <div>
@@ -605,10 +623,10 @@
         <div>
           <h3 class="footer-heading" data-i18n="footerInfo">Informationen</h3>
           <ul class="footer-list">
-            <li><a href="#versand" class="footer-link" data-i18n="infoShipping" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Versandinfos folgen in Kürze.' : 'Shipping info coming soon.');">Versand &amp; Lieferung</a></li>
-            <li><a href="#kontakt" class="footer-link" data-i18n="infoContact" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Kontakt: kontakt@toby-h.de' : 'Contact: kontakt@toby-h.de');">Kontakt</a></li>
-            <li><a href="#impressum" class="footer-link" data-i18n="infoImprint" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Impressum wird ergänzt.' : 'Imprint will be added soon.');">Impressum</a></li>
-            <li><a href="#datenschutz" class="footer-link" data-i18n="infoPrivacy" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Datenschutz wird ergänzt.' : 'Privacy policy will be added soon.');">Datenschutz</a></li>
+            <li><a href="#versand" class="footer-link" data-i18n="infoShipping" onclick="event.preventDefault(); alert('Versandinfos folgen in Kürze.');">Versand &amp; Lieferung</a></li>
+            <li><a href="#kontakt" class="footer-link" data-i18n="infoContact" onclick="event.preventDefault(); alert('Kontakt: kontakt@toby-h.de');">Kontakt</a></li>
+            <li><a href="#impressum" class="footer-link" data-i18n="infoImprint" onclick="event.preventDefault(); alert('Impressum wird ergänzt.');">Impressum</a></li>
+            <li><a href="#datenschutz" class="footer-link" data-i18n="infoPrivacy" onclick="event.preventDefault(); alert('Datenschutz wird ergänzt.');">Datenschutz</a></li>
           </ul>
         </div>
 
@@ -649,25 +667,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Warenkorb Drawer -->
-  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="drawer-header">
-      <h2 data-i18n="cartTitle">Warenkorb</h2>
-      <button class="icon-btn" id="closeCartBtn" aria-label="Schließen">✕</button>
-    </div>
-    <div class="drawer-body" id="cartItems">
-      <p class="muted" data-i18n="cartEmpty">Dein Warenkorb ist leer.</p>
-    </div>
-    <div class="drawer-footer">
-      <div class="cart-total-row">
-        <span data-i18n="cartTotal">Gesamtsumme</span>
-        <strong id="cartTotal">0,00 €</strong>
-      </div>
-      <button class="primary-btn full-width" id="checkoutBtn" data-i18n="checkout">Zur Kasse</button>
-    </div>
-  </aside>
 
   <!-- BLOG MODAL (Neu / Bearbeiten) -->
   <div class="modal-backdrop" id="postModal">
