@@ -552,55 +552,94 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
+   <footer class="site-footer" id="siteFooter">
     <div class="footer-inner">
       <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="Home.html" class="brand">
-            <svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19l6-14 4 9 6-7-4 12" />
-              <path d="M18 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" />
-            </svg>
-            <span>TOBY H.</span>
+        <div>
+          <a href="Home.html" class="logo" id="footerLogoBtn">
+            <img src="bilder/Logo.png" alt="Toby H. Logo" class="logo-img" />
+            <span class="logo-text">TOBY H.</span>
           </a>
-          <p>Schlichte Designs, limitierte Drops und ausgewählte Stücke – direkt im Toby H. Store.</p>
+          <p class="footer-brand-desc" data-i18n="footerDesc">
+            Schlichte Designs, limitierte Drops und ausgewählte Stücke – direkt im Toby H. Store.
+          </p>
         </div>
 
-        <div class="footer-col">
-          <h4>Verzeichnis</h4>
-          <ul>
-            <li><a href="Home.html">Home</a></li>
-            <a href="index.html" class="nav-link" data-i18n="navShop">Shop</a>
-            <li><a href="Neuigkeiten.html">Neuigkeiten</a></li>
+        <div>
+          <h3 class="footer-heading" data-i18n="footerDirectory">Verzeichnis</h3>
+          <ul class="footer-list">
+            <li><a href="Home.html" class="footer-link" data-i18n="navHome">Home</a></li>
+            <li><a href="index.html" class="footer-link" data-i18n="navShop">Shop</a></li>
+            <li><a href="Neuigkeiten.html" class="footer-link" data-i18n="navNews">Neuigkeiten</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4>Informationen</h4>
-          <ul>
-            <li><a href="#">Versand &amp; Lieferung</a></li>
-            <li><a href="#">Kontakt</a></li>
-            <li><a href="#">Impressum</a></li>
-            <li><a href="#">Datenschutz</a></li>
+        <div>
+          <h3 class="footer-heading" data-i18n="footerInfo">Informationen</h3>
+          <ul class="footer-list">
+            <li><a href="#versand" class="footer-link" data-i18n="infoShipping" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Versandinfos folgen in Kürze.' : 'Shipping info coming soon.');">Versand &amp; Lieferung</a></li>
+            <li><a href="#kontakt" class="footer-link" data-i18n="infoContact" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Kontakt: kontakt@toby-h.de' : 'Contact: kontakt@toby-h.de');">Kontakt</a></li>
+            <li><a href="#impressum" class="footer-link" data-i18n="infoImprint" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Impressum wird ergänzt.' : 'Imprint will be added soon.');">Impressum</a></li>
+            <li><a href="#datenschutz" class="footer-link" data-i18n="infoPrivacy" onclick="event.preventDefault(); alert(currentLang === 'de' ? 'Datenschutz wird ergänzt.' : 'Privacy policy will be added soon.');">Datenschutz</a></li>
           </ul>
         </div>
 
-        <div class="footer-col">
-          <h4>Social Media</h4>
-          <ul>
-            <li><a href="https://instagram.com/tobyhesslewood" target="_blank" rel="noopener">Instagram</a></li>
-            <li><a href="https://www.youtube.com/channel/UCyM7uZhgIKugvQH7dXReK-A" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="#" target="_blank" rel="noopener">Twitter / X</a></li>
+        <div>
+          <h3 class="footer-heading" data-i18n="footerSocial">Social Media</h3>
+          <ul class="footer-list">
+            <li>
+              <a href="https://www.instagram.com/tobyhesslewood/" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/channel/UCyM7uZhgIKugvQH7dXReK-A" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                YouTube
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/tobyhesslewood" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+                Twitter
+              </a>
+            </li>
+            <li>
+              <a href="https://tobyhesslewood.newgrounds.com/" target="_blank" rel="noopener noreferrer" class="footer-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M9 16V8l6 8V8"/></svg>
+                Newgrounds
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Shop - Toby H. Alle Rechte vorbehalten.</span>
-        <span>Alle Preise inkl. MwSt.</span>
+        <span data-i18n="footerCopy">© 2026 Shop - Toby H. Alle Rechte vorbehalten.</span>
+        <span data-i18n="footerVat">Alle Preise inkl. MwSt.</span>
       </div>
     </div>
   </footer>
+
+  <!-- Warenkorb Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2 data-i18n="cartTitle">Warenkorb</h2>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Schließen">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems">
+      <p class="muted" data-i18n="cartEmpty">Dein Warenkorb ist leer.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="cart-total-row">
+        <span data-i18n="cartTotal">Gesamtsumme</span>
+        <strong id="cartTotal">0,00 €</strong>
+      </div>
+      <button class="primary-btn full-width" id="checkoutBtn" data-i18n="checkout">Zur Kasse</button>
+    </div>
+  </aside>
 
   <!-- BLOG MODAL (Neu / Bearbeiten) -->
   <div class="modal-backdrop" id="postModal">
